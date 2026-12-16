@@ -9,7 +9,7 @@ const LinkCodeSnippetExample = () => {
         type: 'link',
         language: 'javascript',
         codeText: prop(() => 'useState'),
-        href: prop(() => 'https://rvjs.xyz/#/core/reactive/useState'),
+        href: prop(() => 'https://rvjs.dev/#/core/reactive/useState'),
       }),
       textNode(' 함수를 사용해보세요.'),
     ],

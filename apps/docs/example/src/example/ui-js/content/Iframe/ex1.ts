@@ -7,7 +7,7 @@ const IframeExample = () => {
     classes: [iframeWrapper_style],
     children: [
       Iframe({
-        src: prop(() => 'https://rvjs.xyz'),
+        src: prop(() => 'https://rvjs.dev'),
         width: prop(() => '100%'),
         height: prop(() => '100%'),
       }),

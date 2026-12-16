@@ -8,7 +8,7 @@
     "url": "https://github.com/ILikeMintChocolate/rvjs.git",
     "directory": "packages/core"
   },
-  "homepage": "https://rvjs.xyz/",
+  "homepage": "https://rvjs.dev/",
   "publishConfig": {
     "access": "public"
   },

@@ -1,7 +1,7 @@
 import { Iframe } from '@rvjs/ui'
 
 const IframeExample = () => {
-  return <Iframe src="https://rvjs.xyz/#/ko/core-js/overview/gettingStarted" />
+  return <Iframe src="https://rvjs.dev/#/ko/core-js/overview/gettingStarted" />
 }
 
 export default IframeExample
