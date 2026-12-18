@@ -1,0 +1,1 @@
+import{M as e,K as t,g as o,u as n,B as s}from"../../../style-CTSLpO6D.js";const l=()=>e({children:[t({style:{fontWeight:"bold"},textContent:"Hello "}),o("World!")]});document.title="textNode Ex1";n(document.getElementById("app"),s({web:l(),showConsole:!1}));

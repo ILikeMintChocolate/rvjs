@@ -1,0 +1,1 @@
+import{J as r,P as e,u as s,B as t}from"../../../style-CTSLpO6D.js";import{q as a}from"../../../entry.es-D_Os6MjL.js";import"../../../index.es-CjtyDWYI.js";var m="xzfd870";const o=()=>r({classes:[m],children:[a({src:e(()=>"https://rvjs.dev"),width:e(()=>"100%"),height:e(()=>"100%")})]});document.title="Iframe Ex1";s(document.getElementById("app"),t({web:o(),showConsole:!1}));

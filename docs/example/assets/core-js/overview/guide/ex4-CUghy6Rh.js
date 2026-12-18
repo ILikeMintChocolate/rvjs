@@ -1,0 +1,1 @@
+import{G as t,O as e,J as o,Q as n,u as r,B as s}from"../../../style-CTSLpO6D.js";const l=t(()=>(e(()=>{console.log("Content component: mounted")}),o({children:[n({textContent:"Hello World!"})]})));document.title="Getting-Started Ex4";r(document.getElementById("app"),s({web:l(),showConsole:!0}));

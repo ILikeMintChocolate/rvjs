@@ -1,0 +1,1 @@
+import{J as e,Q as t,u as o,B as n}from"../../../style-CTSLpO6D.js";const r=()=>e({children:[t({textContent:"Hello World!"})]});document.title="root Ex1";o(document.getElementById("app"),n({web:r(),showConsole:!1}));

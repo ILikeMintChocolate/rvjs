@@ -1,0 +1,1 @@
+import{K as t,u as e,B as o}from"../../../style-CTSLpO6D.js";import{n as r}from"../../../entry.es-D_Os6MjL.js";import"../../../index.es-CjtyDWYI.js";const l=()=>r({children:[t({textContent:"Hello World!"})]});document.title="Highlight Ex1";e(document.getElementById("app"),o({web:l(),showConsole:!1}));

@@ -1,0 +1,1 @@
+import{w as c,J as s,c as n,u as r,B as l}from"../../../style-CTSLpO6D.js";const d="_box_1a6mw_1",a="_red_1a6mw_7",u="_blue_1a6mw_11",e={box:d,red:a,blue:u},b=()=>{const[t,o]=c(!0);return s({children:[s({classes:[e.box,n(()=>t()?e.red:e.blue)],onclick:()=>{o(!t())}})]})};document.title="Getting-Started Ex3";r(document.getElementById("app"),l({web:b(),showConsole:!1}));

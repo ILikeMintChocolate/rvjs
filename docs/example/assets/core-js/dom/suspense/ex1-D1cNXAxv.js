@@ -1,0 +1,1 @@
+import{J as o,d as s,Z as e,u as r,B as a}from"../../../style-CTSLpO6D.js";const d=()=>o({children:[s({content:()=>u(),loading:e({textContent:"Loading"}),error:e({textContent:"Error"})})]}),u=async()=>(await(t=>new Promise(n=>setTimeout(n,t)))(3e3),e({textContent:"Loaded"}));document.title="Suspense Ex1";r(document.getElementById("app"),a({web:d(),showConsole:!1}));

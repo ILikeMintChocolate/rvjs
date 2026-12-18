@@ -1,0 +1,1 @@
+import{S as o,J as n,M as s,u as r,B as l}from"../../../style-CTSLpO6D.js";const c=()=>{const t=u(),e=o(t);return console.log(e.toString()),n({children:[t]})},u=()=>s({textContent:"Hello World!"});document.title="useElement Ex1";r(document.getElementById("app"),l({web:c(),showConsole:!0}));

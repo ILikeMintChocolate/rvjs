@@ -1,0 +1,1 @@
+import{P as e,u as o,B as t}from"../../../style-CTSLpO6D.js";import{o as n}from"../../../entry.es-D_Os6MjL.js";import"../../../index.es-CjtyDWYI.js";const r=()=>n({type:"single",language:"bash",codeText:e(()=>"npm install @rvjs/core")});document.title="SingleCodeSnippet Ex1";o(document.getElementById("app"),t({web:r(),showConsole:!1}));

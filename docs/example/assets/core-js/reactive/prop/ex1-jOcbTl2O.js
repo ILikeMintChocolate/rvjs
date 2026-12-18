@@ -1,0 +1,1 @@
+import{P as o,a as c,c as t,u as s,B as a}from"../../../style-CTSLpO6D.js";const u=()=>p({text:o(()=>"Click me"),onclick:()=>alert("Hello world!")}),p=e=>{const{text:n,bgColor:r=o(()=>"white"),onclick:l}=e;return c({textContent:t(()=>n()),style:{backgroundColor:t(()=>r())},onclick:l})};document.title="prop Ex1";s(document.getElementById("app"),a({web:u(),showConsole:!1}));

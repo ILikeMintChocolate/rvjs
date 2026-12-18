@@ -1,0 +1,1 @@
+import{J as n,h as s,u as r,B as a}from"../../../style-CTSLpO6D.js";const l=()=>n({children:[c({as:"h1",text:"Hello World"})]}),c=t=>{const{as:e,text:o}=t;return s(e,{textContent:o})};document.title="Getting-Started Ex5";r(document.getElementById("app"),a({web:l(),showConsole:!1}));

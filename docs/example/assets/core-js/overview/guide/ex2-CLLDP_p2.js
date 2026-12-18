@@ -1,0 +1,1 @@
+import{w as i,J as e,c as n,u as s,B as c}from"../../../style-CTSLpO6D.js";const r=()=>{const[t,o]=i(100);return e({children:[e({style:{width:n(()=>`${t()}px`),height:"100px",backgroundColor:"#0c8ce9",transition:"width 0.2s"},onclick:()=>{t()<300&&o(t()+50)}})]})};document.title="Getting-Started Ex2";s(document.getElementById("app"),c({web:r(),showConsole:!1}));

@@ -1,0 +1,1 @@
+import{G as t,O as o,Q as r,f as n,u as s,B as l}from"../../../style-CTSLpO6D.js";const u=t(()=>{const e=n();return console.log(e.current),o(()=>{console.log(e.current.toString())}),r({ref:e,textContent:"Hello World!"})});document.title="useRef Ex1";s(document.getElementById("app"),l({web:u(),showConsole:!0}));

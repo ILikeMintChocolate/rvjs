@@ -1,0 +1,1 @@
+import{w as o,J as s,a as n,b as l,Q as r,u as a,B as c}from"../../../style-CTSLpO6D.js";var w="l0x0yn0";const p=()=>{const[t,e]=o(!1);return s({classes:[w],children:[n({textContent:"Toggle",onclick:()=>e(!t())}),l(t,()=>u())]})},u=()=>r({textContent:"Hello World!"});document.title="toggle Ex1";a(document.getElementById("app"),c({web:p(),showConsole:!1}));
