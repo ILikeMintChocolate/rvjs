@@ -6,45 +6,59 @@ on:
       - main
     paths:
       - 'apps/docs/frontend/**'
+      - 'apps/docs/example/**'
+      - 'apps/docs/content/**'
+      - '.github/workflows/build-and-deploy-docs.yml'
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout the repository
-        uses: actions/checkout@v3
-        with:
-          fetch-depth: '0'
+        uses: actions/checkout@v4
 
       - name: Set up Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
-          node-version: '16'
+          node-version: '20'
 
-      - name: Install dependencies
+      - name: Build the docs frontend
         working-directory: apps/docs/frontend
-        run: npm install
-
-      - name: Build the project
-        working-directory: apps/docs/frontend
-        run: npm run build
-
-      - name: Update asset paths in index.html
         run: |
-          sed -i 's|/assets|assets|g' apps/docs/frontend/dist/index.html
+          npm install
+          npm run build
+          sed -i 's|/assets|assets|g' dist/index.html
+
+      - name: Build the example pages
+        working-directory: apps/docs/example
+        run: |
+          npm ci
+          npm run build
+
+      - name: Assemble the site
+        run: |
+          mkdir site
+          cp -r apps/docs/frontend/dist/. site/
+          cp -r apps/docs/example/dist site/example
+          cp -r apps/docs/content site/content
+          find site/content -name '*.json' -print0 | while IFS= read -r -d '' file; do
+            jq -c . "$file" > "$file.min"
+            mv "$file.min" "$file"
+          done
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
           name: docs-build
-          path: apps/docs/frontend/dist/
+          path: site/
 
   push:
     runs-on: ubuntu-latest
     needs: build
     steps:
       - name: Checkout the repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           ref: docs/deploy
 
@@ -53,20 +67,10 @@ jobs:
           git config --local user.name "GitHub Actions"
           git config --local user.email "actions@github.com"
 
-      - name: Pull latest changes from docs/deploy branch
+      # docs/CNAME is kept: it holds the custom domain for GitHub Pages.
+      - name: Remove previous build output
         run: |
-          git pull origin docs/deploy
-
-      - name: Delete existing files in docs folder
-        run: |
-          rm -f docs/index.html
-          rm -rf docs/assets
-          if git diff --quiet docs/; then
-            echo "No changes in docs folder, skipping commit."
-          else
-            git add docs/
-            git commit -m "docs-deploy: initial dist"
-          fi
+          rm -rf docs/index.html docs/assets docs/example docs/content docs/sitemap.xml docs/robots.txt
 
       - name: Download build artifacts
         uses: actions/download-artifact@v4
@@ -74,11 +78,12 @@ jobs:
           name: docs-build
           path: docs
 
-      - name: Commit changes in docs/dev
+      - name: Commit and push to docs/deploy branch
         run: |
-          git add docs/
-          git commit -m "docs-deploy: update dist"
-
-      - name: Push commit to docs/deploy branch
-        run: |
-          git push origin docs/deploy
+          git add -A docs/
+          if git diff --cached --quiet; then
+            echo "No changes to deploy."
+          else
+            git commit -m "docs-deploy: update dist"
+            git push origin docs/deploy
+          fi

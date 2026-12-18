@@ -10,6 +10,7 @@ import {
   h4,
   header,
   main,
+  onMount,
   Router,
   section,
   useNavigate,
@@ -17,9 +18,9 @@ import {
   usePathParams,
 } from '@rvjs/core'
 
-const App = () => {
+const App = component(() => {
   const navigate = useNavigate()
-  navigate('/product')
+  onMount(() => navigate('/product'))
 
   return main({
     classes: [wrapper_style],
@@ -34,10 +35,10 @@ const App = () => {
             },
           },
         },
-      }),
+      }, { useHash: true }),
     ],
   })
-}
+})
 
 const Header = () => {
   const navigate = useNavigate()
