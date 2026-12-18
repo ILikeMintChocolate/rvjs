@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node build/modifyPaths.js",
+    "build": "node scripts/build-examples.js",
     "preview": "vite preview"
   },
   "dependencies": {

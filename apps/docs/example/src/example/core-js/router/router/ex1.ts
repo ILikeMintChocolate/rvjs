@@ -9,14 +9,15 @@ import {
   h4,
   header,
   main,
+  onMount,
   Router,
   useNavigate,
   useOutlet,
 } from '@rvjs/core'
 
-const App = () => {
+const App = component(() => {
   const navigate = useNavigate()
-  navigate('/')
+  onMount(() => navigate('/'))
 
   return main({
     classes: [wrapper_style],
@@ -37,10 +38,10 @@ const App = () => {
         '/about': {
           componentFn: () => About(),
         },
-      }),
+      }, { useHash: true }),
     ],
   })
-}
+})
 
 const Header = () => {
   const navigate = useNavigate()
