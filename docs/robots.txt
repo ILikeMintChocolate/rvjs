@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /content/
-Sitemap: https://rvjs.xyz/sitemap.xml
+Sitemap: https://rvjs.dev/sitemap.xml
